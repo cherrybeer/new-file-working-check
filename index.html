@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio-Owais Raza</title>
+  <meta name="description" content="Personal portfolio of Eli: designer & developer." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root{
+      --bg: #0f1226;
+      --card: #141739;
+      --muted: #9aa3b2;
+      --text: #e6e9f5;
+      --brand: #6d6afe;
+      --brand-2:#00e0d6;
+      --ring: rgba(109,106,254,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.3);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);background:radial-gradient(1000px 600px at 10% -10%,rgba(109,106,254,.25),transparent 60%),
+               radial-gradient(900px 500px at 110% 10%, rgba(0,224,214,.15),transparent 60%),
+               var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    /* --- Layout --- */
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .grid{display:grid;gap:24px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid #2a2f59;background:#1a1d3f;color:var(--text);transition:.25s;box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.4)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent}
+    .chip{display:inline-block;padding:6px 12px;border-radius:999px;background:#1a1d3f;color:var(--muted);font-size:.85rem}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.00));border:1px solid #2a2f59;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);backdrop-filter: blur(4px)}
+    section{padding:80px 0}
+    h1,h2,h3{margin:0 0 10px}
+    h2{font-size:clamp(26px,2.6vw,34px)}
+    p{color:var(--muted);line-height:1.7}
+    /* --- Header / Nav --- */
+    header{position:sticky;top:0;z-index:30;background:rgba(15,18,38,.6);backdrop-filter:blur(10px);border-bottom:1px solid #232853}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#0b0f2b;font-weight:900}
+    .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    .nav a{padding:8px 12px;border-radius:8px;color:var(--muted)}
+    .nav a:hover,.nav a:focus{color:var(--text);background:#1a1d3f}
+    /* Mobile nav (checkbox hack) */
+    #nav-toggle{display:none}
+    .menu{display:none}
+    .hamburger{display:none;font-size:22px;padding:10px;border-radius:10px;border:1px solid #2a2f59}
+    @media (max-width: 860px){
+      .menu{display:block;position:absolute;top:70px;left:0;right:0;background:rgba(15,18,38,.95);backdrop-filter:blur(6px);border-bottom:1px solid #232853}
+      .menu ul{flex-direction:column}
+      .nav ul{display:none}
+      .hamburger{display:block}
+      #nav-toggle:checked ~ .menu ul{display:flex}
+      .menu a{padding:14px 20px;display:block}
+    }
+
+    /* --- Hero --- */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+    .hero .title{font-size:clamp(32px,5vw,54px);line-height:1.1;font-weight:800}
+    .hero .subtitle{font-size:clamp(16px,2vw,18px)}
+    .hero .photo{position:relative}
+    .hero .photo::before{content:"";position:absolute;inset:-8px;border-radius:22px;background:conic-gradient(from 180deg at 50% 50%,var(--ring),transparent 70%);filter:blur(12px);z-index:-1}
+    .hero img{border-radius:22px;border:1px solid #2a2f59}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+
+    /* --- About --- */
+    .about{grid-template-columns:1fr 1fr}
+    .about .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .fact{background:#111434;border:1px solid #2a2f59;padding:16px;border-radius:14px;text-align:center}
+    .fact strong{display:block;font-size:20px}
+
+    /* --- Skills --- */
+    .skills{grid-template-columns:1fr 1fr}
+    .skills .bar{height:10px;background:#1a1d3f;border:1px solid #2a2f59;border-radius:999px;overflow:hidden}
+    .skills .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+    /* --- Projects --- */
+    .projects{grid-template-columns:repeat(3,1fr)}
+    .project{overflow:hidden;padding:0}
+    .project .thumb{aspect-ratio:16/10;background:#101335;border-bottom:1px solid #2a2f59}
+    .project .body{padding:18px}
+    .project .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+    /* --- Services --- */
+    .services{grid-template-columns:repeat(3,1fr)}
+
+    /* --- Testimonials --- */
+    .testimonials{grid-template-columns:repeat(3,1fr)}
+    .quote{font-style:italic;color:#c8cdef}
+
+    /* --- Contact --- */
+    .contact{grid-template-columns:1.1fr .9fr}
+    form{display:grid;gap:14px}
+    input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #2a2f59;background:#111434;color:var(--text)}
+    input:focus,textarea:focus{outline:2px solid var(--ring);border-color:transparent}
+    .socials{display:flex;gap:12px}
+    .socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid #2a2f59;background:#111434;color:#c8cdef}
+    .socials a:hover{transform:translateY(-2px)}
+
+    /* --- Footer --- */
+    footer{padding:30px 0;border-top:1px solid #232853;color:var(--muted);text-align:center}
+
+    /* --- Responsive --- */
+    @media (max-width: 1024px){
+      .hero,.about,.skills,.contact{grid-template-columns:1fr}
+      .projects,.services,.testimonials{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .projects,.services,.testimonials{grid-template-columns:1fr}
+    }
+
+    /* --- Subtle animations --- */
+    [data-animate]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    [data-animate].show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">O</div>
+        <span>Muhammad Owais Raza</span>
+      </div>
+      <input type="checkbox" id="nav-toggle" aria-label="Open menu">
+      <label for="nav-toggle" class="hamburger"><i class="fa-solid fa-bars"></i></label>
+      <nav class="menu">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="desktop-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact" class="btn">Hire Me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="container" style="padding-top:40px">
+    <section class="hero">
+      <div>
+        <span class="chip">👋 Assalamualaikum, I'm Eli</span>
+        <h1 class="title">I build sleek, fast & accessible websites.</h1>
+        <p class="subtitle">Front‑end developer & UI designer specializing in modern, responsive web experiences with clean code and smooth micro‑interactions.</p>
+        <div class="badges">
+          <span class="chip"><i class="fa-solid fa-location-dot"></i> Pakistan</span>
+          <span class="chip"><i class="fa-solid fa-briefcase"></i> Available for work</span>
+          <span class="chip"><i class="fa-solid fa-clock"></i> 3+ yrs experience</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#projects" class="btn primary"><i class="fa-solid fa-wand-magic-sparkles"></i> See My Work</a>
+          <a href="#contact" class="btn"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+          <a class="btn" href="assets/cv.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+        </div>
+      </div>
+      <div class="photo" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Developer at a desk with laptop" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" data-animate>
+      <div class="grid about">
+        <div class="card">
+          <h2>About Me</h2>
+          <p>I'm a self‑taught developer focused on building beautiful, performant interfaces. I love bringing ideas to life with clean HTML, modern CSS, and just‑enough JavaScript.</p>
+          <div class="facts">
+            <div class="fact"><strong>25+</strong><span>Projects</span></div>
+            <div class="fact"><strong>12</strong><span>Happy Clients</span></div>
+            <div class="fact"><strong>5</strong><span>Awards</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>What I Do</h2>
+          <p>Design systems, responsive layouts, accessibility, and performance optimization. I deliver pixel‑perfect UIs that work great on any device.</p>
+          <ul>
+            <li>Responsive design & CSS architecture (BEM/Utility)</li>
+            <li>Landing pages, dashboards, and portfolios</li>
+            <li>Figma to code, SEO best practices</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" data-animate>
+      <h2>Skills</h2>
+      <div class="grid skills" style="margin-top:14px">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p>HTML5, CSS3, JavaScript (ES6+), Responsive UI</p>
+          <div class="bar" aria-label="HTML"><span style="width:95%"></span></div>
+          <small>HTML / CSS</small>
+          <div class="bar" aria-label="JS"><span style="width:80%"></span></div>
+          <small>JavaScript</small>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <p>Git & GitHub, Figma, VS Code, Web Performance</p>
+          <div class="bar"><span style="width:85%"></span></div>
+          <small>Git & Tools</small>
+          <div class="bar"><span style="width:75%"></span></div>
+          <small>Design / Perf</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" data-animate>
+      <h2>Featured Projects</h2>
+      <div class="grid projects" style="margin-top:16px">
+        <article class="card project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>Dashboard UI</h3>
+            <p>Analytics dashboard with responsive grid, cards and charts.</p>
+            <div class="tags">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS Grid</span>
+              <span class="chip">A11y</span>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <a class="btn" href="#"><i class="fa-brands fa-github"></i> Code</a>
+              <a class="btn primary" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>Landing Page</h3>
+            <p>High‑converting marketing page with animations and SEO.</p>
+            <div class="tags">
+              <span class="chip">BEM</span>
+              <span class="chip">Animations</span>
+              <span class="chip">SEO</span>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <a class="btn" href="#"><i class="fa-brands fa-github"></i> Code</a>
+              <a class="btn primary" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519985176271-adb1088fa94c?q=80&w=1200&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+          <div class="body">
+            <h3>Portfolio Theme</h3>
+            <p>Customizable theme with components and dark mode.</p>
+            <div class="tags">
+              <span class="chip">Components</span>
+              <span class="chip">Dark UI</span>
+              <span class="chip">Perf</span>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <a class="btn" href="#"><i class="fa-brands fa-github"></i> Code</a>
+              <a class="btn primary" href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" data-animate>
+      <h2>Services</h2>
+      <div class="grid services" style="margin-top:16px">
+        <div class="card">
+          <h3><i class="fa-solid fa-bolt"></i> Landing Pages</h3>
+          <p>Fast, mobile‑first pages that convert users into customers.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-palette"></i> UI Design</h3>
+          <p>Figma to code, component libraries, and style systems.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-rocket"></i> Performance</h3>
+          <p>Core Web Vitals optimization and accessibility audits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" data-animate>
+      <h2>Testimonials</h2>
+      <div class="grid testimonials" style="margin-top:16px">
+        <div class="card">
+          <p class="quote">“Eli delivered beyond expectations — fast and pixel‑perfect.”</p>
+          <p><strong>– Ayesha N.</strong> / Startup Founder</p>
+        </div>
+        <div class="card">
+          <p class="quote">“Clean code, smooth UX, great communication — highly recommended.”</p>
+          <p><strong>– Omar R.</strong> / Product Lead</p>
+        </div>
+        <div class="card">
+          <p class="quote">“Our conversions jumped 32% after the redesign. Superb work.”</p>
+          <p><strong>– Sara K.</strong> / Marketing Head</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" data-animate>
+      <h2>Contact</h2>
+      <div class="grid contact" style="margin-top:16px">
+        <div class="card">
+          <h3>Let’s build something great</h3>
+          <p>Have a project or idea? Send a message and I’ll get back ASAP.</p>
+          <form onsubmit="event.preventDefault(); alert('Form submitted! (no backend connected)')">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea rows="5" placeholder="Project details"></textarea>
+            <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Connect</h3>
+          <p><i class="fa-solid fa-envelope"></i> your@email.com</p>
+          <p><i class="fa-solid fa-phone"></i> +92 3XX XXX XXXX</p>
+          <div class="socials" style="margin-top:12px">
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Eli — All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{threshold:.15});
+    document.querySelectorAll('[data-animate]').forEach(el=>io.observe(el));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{
+      const cb=document.getElementById('nav-toggle'); if(cb) cb.checked=false;
+    }));
+  </script>
+</body>
+</html>
